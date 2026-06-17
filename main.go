@@ -1,16 +1,34 @@
 package main
 
 import (
-	"ascii-art/fileread"
+	"ascii-art/internal/parsers"
+	"ascii-art/internal/parsers/renderer"
 	"fmt"
+	"os"
 )
 
 func main() {
+	if len(os.Args) < 2 {
+		fmt.Println("Usage: go run main.go <text>")
+		return
+	}
+	args := os.Args[1:]
 
-	map_of_symbols := fileread.FileRead("standard.txt")
+	map_of_symbols, err := parsers.FileRead("standard.txt")
+	if err != nil {
+		fmt.Printf("Ошибка при чтении файла: %v\n", err)
+		return
+	}
 
-	res := map_of_symbols[21]
-	for _, r := range res {
-		fmt.Println(r)
+	for _, r := range args {
+		if r == "" {
+			fmt.Println("Пустая строка, пропуск...")
+		}
+
+		err := renderer.PrintAscii(r, map_of_symbols)
+		if err != nil {
+			fmt.Printf("Ошибка при печати ASCII: %v\n", err)
+			return
+		}
 	}
 }
