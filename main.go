@@ -5,6 +5,7 @@ import (
 	"ascii-art/internal/parsers/renderer"
 	"fmt"
 	"os"
+	"strings"
 )
 
 func main() {
@@ -16,19 +17,18 @@ func main() {
 
 	map_of_symbols, err := parsers.FileRead("standard.txt")
 	if err != nil {
-		fmt.Printf("Ошибка при чтении файла: %v\n", err)
+		fmt.Printf("Error reading the file: %v\n", err)
 		return
 	}
 
 	for _, r := range args {
 		if r == "" {
-			fmt.Println("Пустая строка, пропуск...")
+			fmt.Println("An empty line, skip...")
+			continue
 		}
 
-		err := renderer.PrintAscii(r, map_of_symbols)
-		if err != nil {
-			fmt.Printf("Ошибка при печати ASCII: %v\n", err)
-			return
-		}
+		input := strings.ReplaceAll(r, "\\n", "\n")
+		str := renderer.PrintAscii(input, map_of_symbols)
+		fmt.Print(str)
 	}
 }

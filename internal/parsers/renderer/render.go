@@ -1,14 +1,25 @@
 package renderer
 
-import "fmt"
+import "strings"
 
-func PrintAscii(text string, symbols map[int][]string) error {
-	var lines []string
-	for _, r := range text {
-		if r < 32 || r > 126 {
-			return fmt.Errorf("Недопустимый символ: %c", r)
+func PrintAscii(text string, symbols map[int][]string) string {
+	var result string
+
+	parts := strings.Split(text, "\n")
+
+	for _, part := range parts {
+		if part == "" {
+			result += "\n"
+			continue
 		}
 
+		for i := 0; i < 8; i++ {
+			for _, char := range part {
+				result += symbols[int(char)][i]
+			}
+			result += "\n"
+		}
 	}
-	return nil
+
+	return result
 }

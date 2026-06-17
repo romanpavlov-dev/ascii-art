@@ -16,7 +16,7 @@ func FileRead(filename string) (map[int][]string, error) {
 
 	scanner := bufio.NewScanner(file)
 
-	n := 20
+	n := 32
 	m := make(map[int][]string)
 
 	for scanner.Scan() {
@@ -30,7 +30,7 @@ func FileRead(filename string) (map[int][]string, error) {
 		}
 	}
 	if err := scanner.Err(); err != nil {
-		return nil, fmt.Errorf("Ошибка сканирования: %v", err)
+		return nil, fmt.Errorf("Error scanning file: %v", err)
 	}
 
 	return m, nil
