@@ -2,7 +2,7 @@ package main
 
 import (
 	"ascii-art/internal/parsers"
-	"ascii-art/internal/parsers/renderer"
+	"ascii-art/internal/renderer"
 	"fmt"
 	"os"
 	"strings"
